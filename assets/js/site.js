@@ -17,19 +17,24 @@
     var tx = 0, ty = 0, px = 0, py = 0, nextMeteor = 1.2, nextAuto = 1;
     var visible = true, running = false, t0 = performance.now();
 
+    // Match the canvas to the hero's real size whenever it changes (window resize, a phone's
+    // address bar, a side pane opening), so the drawing is never stretched. Stars keep
+    // fractional positions, so a resize spreads them out instead of reshuffling them.
     function resize() {
       var dpr = Math.min(window.devicePixelRatio || 1, 2);
-      w = hero.clientWidth; h = hero.clientHeight;
-      canvas.width = w * dpr; canvas.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      stars = [];
-      var n = Math.round(Math.min(240, w * h / 3800));
-      for (var i = 0; i < n; i++) {
+      var nw = hero.clientWidth, nh = hero.clientHeight;
+      if (!nw || !nh) return;
+      w = nw; h = nh;
+      canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var n = Math.round(Math.min(500, w * h / 3800));          // same density as the demo, at any size
+      while (stars.length < n) {
         var z = Math.random() < 0.6 ? 0.3 : (Math.random() < 0.7 ? 0.65 : 1);
-        stars.push({ x: Math.random() * w, y: Math.random() * h, z: z,
+        stars.push({ fx: Math.random(), fy: Math.random(), z: z,
           r: (0.5 + Math.random() * 0.6) * (0.6 + z * 0.7), a: 0.3 + Math.random() * 0.6,
           tw: Math.random() * 6.3, tws: 0.6 + Math.random() * 1.4 });
       }
-      if (reduce) draw(0);
+      stars.length = n;
+      draw((performance.now() - t0) / 1000);
     }
 
     function draw(t) {
@@ -41,7 +46,7 @@
 
       ctx.fillStyle = '#fff';
       for (var i = 0; i < stars.length; i++) {
-        var s = stars[i], x = s.x - px * 22 * s.z, y = s.y - py * 14 * s.z;
+        var s = stars[i], x = s.fx * w - px * 22 * s.z, y = s.fy * h - py * 14 * s.z;
         var tw = reduce ? 1 : 0.75 + 0.25 * Math.sin(s.tw + t * s.tws), b = 0;
         for (var j = 0; j < ripples.length; j++) {
           var rp = ripples[j], age = t - rp.t, d = Math.abs(Math.hypot(x - rp.x, y - rp.y) - age * SPEED);
@@ -92,7 +97,8 @@
       taps.push({ x: e.clientX - r.left, y: e.clientY - r.top });
       if (reduce) draw((performance.now() - t0) / 1000);
     });
-    window.addEventListener('resize', resize);
+    if ('ResizeObserver' in window) new ResizeObserver(resize).observe(hero);
+    else window.addEventListener('resize', resize);
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) start(); }).observe(hero);
     }
