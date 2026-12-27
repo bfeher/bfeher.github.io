@@ -1,6 +1,6 @@
 # bencefeher.com
 
-Personal site of Bence Feher, served by GitHub Pages. Plain HTML and one stylesheet (`assets/css/site.css`); there is no build step. Edit the `.html` files directly.
+Personal site of Bence Fehér, served by GitHub Pages. Plain HTML and one stylesheet (`assets/css/site.css`); there is no build step. Edit the `.html` files directly.
 
 GitHub Pages serves `/aurebesh` from `aurebesh.html`, so page URLs have no extension.
 
