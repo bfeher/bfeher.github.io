@@ -288,3 +288,4 @@ a.project-media:hover span { color: var(--accent); }
 .stats div { display: flex; flex-direction: column-reverse; align-items: center; }
 .stats dt { color: var(--muted); font-size: 13px; }
 .stats dd { margin: 0 0 4px; font-size: 32px; line-height: 1.2; font-weight: 500; color: var(--text); font-variant-numeric: tabular-nums; }
+.nowrap { white-space: nowrap; }
