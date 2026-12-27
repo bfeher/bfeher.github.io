@@ -10,15 +10,15 @@
   --text-2: #a7afbf;
   --muted: #7d879a;
   /* Accent roles: swap these to retheme the whole site */
-  --accent: #4ade80;          /* labels, links, role line */
-  --accent-strong: #22c55e;   /* primary button fill */
-  --accent-deep: #15803d;     /* active nav pill */
-  --on-accent: #03130a;       /* text on the primary button */
-  --accent-line: rgb(74 222 128 / 0.45);  /* nav outline, card hover */
-  --tag: #7cb3fb;
-  --tag-bg: rgb(59 130 246 / 0.1);
-  --tag-line: rgb(96 165 250 / 0.32);
-  --meta-hi: #c4a3fb;
+  --accent: #939bff;          /* labels, links, role line */
+  --accent-strong: #5b5fe8;   /* primary button fill */
+  --accent-deep: #4338ca;     /* active nav pill */
+  --on-accent: #ffffff;       /* text on the primary button */
+  --accent-line: rgb(129 140 248 / 0.45);  /* nav outline, card hover */
+  --tag: #b4bdff;
+  --tag-bg: rgb(99 102 241 / 0.12);
+  --tag-line: rgb(129 140 248 / 0.32);
+  --meta-hi: #c9b8ff;
   --radius-card: 16px;
   --radius-control: 10px;
   --wrap: 1200px;
