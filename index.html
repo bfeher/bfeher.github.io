@@ -3,64 +3,268 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Bence Feher</title>
+  <meta name="theme-color" content="#060912">
+  <title>Bence Feher | Senior iOS Engineer</title>
   <meta name="description" content="Bence Feher is a Senior iOS Engineer in Fukui, Japan, making mobile apps both personally and professionally.">
   <link rel="canonical" href="https://bencefeher.com/">
-  <meta property="og:title" content="Bence Feher">
+  <meta property="og:title" content="Bence Feher | Senior iOS Engineer">
   <meta property="og:description" content="Bence Feher is a Senior iOS Engineer in Fukui, Japan, making mobile apps both personally and professionally.">
   <meta property="og:url" content="https://bencefeher.com/">
   <meta property="og:type" content="website">
   <link rel="icon" href="/assets/img/favicon.webp" type="image/webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="/assets/css/site.css">
   <script src="/assets/js/year.js" defer></script>
+  <script src="/assets/js/site.js" defer></script>
 </head>
-<body>
+<body class="home">
   <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="/">Bence Feher</a>
-      <nav class="site-nav" aria-label="Main">
-        <a href="/" aria-current="page">About</a>
-        <a href="/projects">Open source</a>
-        <a href="/aurebesh">Aurebesh IO</a>
-        <a href="/pegasystem">PegaSystem</a>
-        <a href="/quick-type-check">Quick Type Check</a>
-      </nav>
-    </div>
+    <a class="brand" href="#hero"><span class="brand-mark" aria-hidden="true">&gt;_</span>Bence Feher</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+          <a href="#hero" data-section="hero" aria-current="page">Home</a>
+          <a href="#about" data-section="about">About</a>
+          <a href="#apps" data-section="apps">Projects</a>
+          <a href="#open-source" data-section="open-source">Open source</a>
+          <a href="#links" data-section="links">Links</a>
+    </nav>
   </header>
-  <main class="wrap">
-    <section class="intro">
-      <h1>Senior iOS Engineer in Fukui, Japan</h1>
-      <div class="prose">
-        <p>My name is Bence Feher and I make mobile apps both personally and professionally.</p>
-        <p>I graduated from the University of Pittsburgh with a B.S. in Computer Science and a B.A. in Japanese.</p>
-        <p>When I'm not locked away working on some code, you can usually find me at the nearest sushi bar or race track.</p>
+  <main>
+    <section class="hero" id="hero">
+      <div class="stars" aria-hidden="true"></div>
+      <div class="wrap hero-inner">
+        <h1>Bence Feher</h1>
+        <p class="hero-role">Senior iOS Engineer</p>
+        <p class="hero-place">Fukui, Japan</p>
+        <p class="hero-text">I make mobile apps both personally and professionally.</p>
+        <p class="hero-actions">
+          <a class="button button--primary" href="#apps">View projects</a>
+          <a class="button button--ghost" href="https://github.com/bfeher">GitHub →</a>
+        </p>
       </div>
-      <p class="intro-links"><a href="https://github.com/bfeher">GitHub</a><a href="http://www.linkedin.com/pub/bence-feher/31/883/b80">LinkedIn</a></p>
     </section>
 
-    <section class="app-index" aria-labelledby="apps-heading">
-      <h2 id="apps-heading">Apps</h2>
-      <ul class="app-cards">
-        <li><a href="/aurebesh">
-          <img src="/assets/img/aurebesh/008.jpg" alt="" loading="lazy">
-          <span class="card-title">Aurebesh IO</span>
-          <span class="meta">iOS · 2016–<span data-year>2026</span></span>
-          <span class="card-text">A simple translator between Aurebesh and English.</span>
-        </a></li>
-        <li><a href="/pegasystem">
-          <img src="/assets/img/pegasystem/highlight2.jpg" alt="" loading="lazy">
-          <span class="card-title">Duel Calculator PegaSystem</span>
-          <span class="meta">iOS · 2016–<span data-year>2026</span></span>
-          <span class="card-text">A mirrored Yu-Gi-Oh! duel calculator: one device for both players.</span>
-        </a></li>
-        <li><a href="/quick-type-check">
-          <img src="/assets/img/qtc/Gravity-Scene-iPhone-12-Mockup.jpg" alt="" loading="lazy">
-          <span class="card-title">Quick Type Check</span>
-          <span class="meta">iOS · 2023–<span data-year>2026</span></span>
-          <span class="card-text">Fast and simple Pokémon type effectiveness lookup.</span>
-        </a></li>
-      </ul>
-      <p class="more"><a href="/projects">Open-source libraries →</a></p>
+    <section class="band band--deep" id="about">
+      <div class="wrap narrow">
+        <p class="label">About</p>
+        <div class="prose">
+          <p>My name is Bence Feher and I make mobile apps both personally and professionally.</p>
+          <p>I graduated from the University of Pittsburgh with a B.S. in Computer Science and a B.A. in Japanese.</p>
+          <p>When I'm not locked away working on some code, you can usually find me at the nearest sushi bar or race track.</p>
+        </div>
+        <ul class="tags"><li>Swift</li><li>Objective-C</li><li>UIKit</li><li>Core Animation</li><li>SceneKit</li><li>CocoaPods</li><li>Firebase</li></ul>
+      </div>
+    </section>
+
+    <section class="band" id="apps">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="label">Projects</p>
+          <h2>Apps I've built and shipped</h2>
+        </header>
+        <h3 class="group-label">Personal</h3>
+        <div class="grid">
+        <article class="card app-card">
+          <img class="card-img" src="/assets/img/aurebesh/008.jpg" alt="" loading="lazy">
+          <div class="card-body">
+            <div class="card-head">
+              <h3><a class="stretched" href="/aurebesh">Aurebesh IO</a></h3>
+              <a class="card-ext" href="https://itunes.apple.com/us/app/aurebesh-io-free/id1076835459?mt=8&amp;ign-mpt=uo%3D4" aria-label="Aurebesh IO on the App Store" title="App Store"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+            </div>
+            <p class="meta">iOS · <span class="meta-hi">2016–<span data-year>2026</span></span></p>
+            <p class="card-text">A simple as can be translator between the Aurebesh and English languages, with an Aurebesh keyboard and a symbol table.</p>
+            <ul class="tags"><li>Custom keyboard</li><li>Custom font</li><li>Image export</li></ul>
+          </div>
+        </article>
+        <article class="card app-card">
+          <img class="card-img" src="/assets/img/pegasystem/highlight2.jpg" alt="" loading="lazy">
+          <div class="card-body">
+            <div class="card-head">
+              <h3><a class="stretched" href="/pegasystem">Duel Calculator PegaSystem</a></h3>
+              <a class="card-ext" href="https://itunes.apple.com/us/app/pegasystem-duel-calculator/id864394943?mt=8&amp;uo=4" aria-label="Duel Calculator PegaSystem on the App Store" title="App Store"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+            </div>
+            <p class="meta">iOS · <span class="meta-hi">2016–<span data-year>2026</span></span></p>
+            <p class="card-text">A light-weight, mirrored Yu-Gi-Oh! duel calculator. One device serves both players.</p>
+            <ul class="tags"><li>Two players</li><li>Calculator</li><li>Dice &amp; coin</li></ul>
+          </div>
+        </article>
+        <article class="card app-card">
+          <img class="card-img" src="/assets/img/qtc/Gravity-Scene-iPhone-12-Mockup.jpg" alt="" loading="lazy">
+          <div class="card-body">
+            <div class="card-head">
+              <h3><a class="stretched" href="/quick-type-check">Quick Type Check</a></h3>
+              <a class="card-ext" href="https://apps.apple.com/app/quick-type-check/id6450652803" aria-label="Quick Type Check on the App Store" title="App Store"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+            </div>
+            <p class="meta">iOS · <span class="meta-hi">2023–<span data-year>2026</span></span></p>
+            <p class="card-text">Fast and simple Pokémon type effectiveness lookup.</p>
+            <ul class="tags"><li>Type chart</li><li>Lookup</li></ul>
+          </div>
+        </article>
+        </div>
+        <h3 class="group-label">Professional</h3>
+        <div class="grid">
+        <article class="card pod-card">
+          <div class="card-head">
+            <h3><a class="stretched" href="https://apps.apple.com/us/app/affinity-crm/id1241506283">Affinity</a></h3>
+            <span class="card-ext" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></span>
+          </div>
+          <p class="meta">iOS · <span class="meta-hi">Affinity</span></p>
+          <p class="card-text">AI-first private capital CRM. Check a contact's history, log a note, or see who on your team has the strongest connection to a company, all from your phone.</p>
+          <ul class="tags"><li>SwiftUI</li><li>Swift Concurrency</li></ul>
+        </article>
+        <article class="card pod-card">
+          <div class="card-head">
+            <h3><a class="stretched" href="https://apps.apple.com/us/app/ranker/id1418695073">Ranker</a></h3>
+            <span class="card-ext" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></span>
+          </div>
+          <p class="meta">iOS · <span class="meta-hi">Ranker Inc</span></p>
+          <p class="card-text">Crowd-sourced rankings platform with millions of user-generated votes across entertainment, sports, and lifestyle categories.</p>
+          <ul class="tags"><li>UIKit</li><li>Social Login</li><li>CI/CD</li></ul>
+        </article>
+        <article class="card pod-card">
+          <div class="card-head">
+            <h3><a class="stretched" href="https://apps.apple.com/us/app/watchworthy-what-to-watch/id1460284733">Watchworthy</a></h3>
+            <span class="card-ext" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></span>
+          </div>
+          <p class="meta">iOS · <span class="meta-hi">Ranker Inc</span></p>
+          <p class="card-text">Personalized TV and movie recommendation engine powered by user taste profiles and ranking data.</p>
+          <ul class="tags"><li>UIKit</li><li>ReSwift</li><li>Social Login</li></ul>
+        </article>
+        <article class="card pod-card">
+          <div class="card-head">
+            <h3>Appetize</h3>
+            
+          </div>
+          <p class="meta">iOS · <span class="meta-hi">Appetize Technologies</span></p>
+          <p class="card-text">Point-of-sale and mobile ordering platform for stadiums, arenas and other live-event venues.</p>
+          <ul class="tags"><li>Point of sale</li><li>Mobile ordering</li></ul>
+        </article>
+        <article class="card pod-card">
+          <div class="card-head">
+            <h3>Fukui Byora</h3>
+            
+          </div>
+          <p class="meta">iOS · <span class="meta-hi">Fukui Byora</span></p>
+          <p class="card-text">An in-house iOS app for a precision metal-parts manufacturer in Fukui, Japan.</p>
+          <ul class="tags"><li>Internal app</li></ul>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band--deep" id="open-source">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="label">Open source</p>
+          <h2>Libraries and demos</h2>
+          <p class="section-sub">I'm always tinkering around and writing little controls and things in my spare time. Every once in a while, one of those things speaks out to me and I clean them up and make them open source.</p>
+        </header>
+        <div class="grid grid--dense">
+        <article class="card pod-card">
+          <div class="card-head">
+            <h3><a class="stretched" href="https://github.com/bfeher/BFPaperButton">BFPaperButton</a></h3>
+            <span class="card-ext" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></span>
+          </div>
+          <p class="meta">Objective-C · <span class="meta-hi">pod 2.1.2</span></p>
+          <p class="card-text">BFPaperButton is a subclass of UIButton that behaves much like the new paper buttons from Google's Material Design Labs.</p>
+          <a class="card-link" href="http://i.imgur.com/aWzQT9o.gifv">Animated demo</a>
+        </article>
+        <article class="card pod-card">
+          <div class="card-head">
+            <h3><a class="stretched" href="https://github.com/bfeher/BFPaperView">BFPaperView</a></h3>
+            <span class="card-ext" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></span>
+          </div>
+          <p class="meta">Objective-C · <span class="meta-hi">pod 2.2.6</span></p>
+          <p class="card-text">BFPaperView is a subclass of UIView that behaves much like the new paper views from Google's Material Design Labs.</p>
+          <a class="card-link" href="http://i.imgur.com/auQLU96.gifv">Animated demo</a>
+        </article>
+        <article class="card pod-card">
+          <div class="card-head">
+            <h3><a class="stretched" href="https://github.com/bfeher/BFPaperCheckbox">BFPaperCheckbox</a></h3>
+            <span class="card-ext" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></span>
+          </div>
+          <p class="meta">Objective-C · <span class="meta-hi">pod 2.1.0</span></p>
+          <p class="card-text">BFPaperCheckbox is a subclass of UIButton that behaves much like the new paper checkboxes from Google's Material Design Labs.</p>
+          <a class="card-link" href="http://i.imgur.com/DcIXAsd.gifv">Animated demo</a>
+        </article>
+        <article class="card pod-card">
+          <div class="card-head">
+            <h3><a class="stretched" href="https://github.com/bfeher/BFPaperTableViewCell">BFPaperTableViewCell</a></h3>
+            <span class="card-ext" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></span>
+          </div>
+          <p class="meta">Objective-C · <span class="meta-hi">pod 2.3.10</span></p>
+          <p class="card-text">BFPaperTableViewCell is a subclass of UITableViewCell that behaves much like the new paper table cells from Google's Material Design Labs.</p>
+          <a class="card-link" href="http://i.imgur.com/FmCjeI1.gifv">Animated demo</a>
+        </article>
+        <article class="card pod-card">
+          <div class="card-head">
+            <h3><a class="stretched" href="https://github.com/bfeher/BFPaperTabBarController">BFPaperTabBarController</a></h3>
+            <span class="card-ext" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></span>
+          </div>
+          <p class="meta">Objective-C · <span class="meta-hi">pod 2.3.0</span></p>
+          <p class="card-text">BFPaperTabBarController is a subclass of UITabBarController that behaves much like the new paper tab bar from Google's Material Design Labs.</p>
+          <a class="card-link" href="http://i.imgur.com/VlXYeVI.gifv">Animated demo</a>
+        </article>
+        <article class="card pod-card">
+          <div class="card-head">
+            <h3><a class="stretched" href="https://github.com/bfeher/BFPaperTabBar">BFPaperTabBar</a></h3>
+            <span class="card-ext" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></span>
+          </div>
+          <p class="meta">Objective-C · <span class="meta-hi">pod 1.0.6</span></p>
+          <p class="card-text">BFPaperTabBar is a subclass of UITabBar that behaves much like the new paper tab bar from Google's Material Design Labs.</p>
+          <a class="card-link" href="http://i.imgur.com/Ch5Qnyx.gifv">Animated demo</a>
+        </article>
+        <article class="card pod-card">
+          <div class="card-head">
+            <h3><a class="stretched" href="https://github.com/bfeher/BFPaperColors">BFPaperColors</a></h3>
+            <span class="card-ext" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></span>
+          </div>
+          <p class="meta">Objective-C · <span class="meta-hi">pod 1.7.6</span></p>
+          <p class="card-text">UIColor+BFPaperColors is a category for UIColor that adds class methods to conveniently produce over 240 new colors designed for flat or semi-flat interfaces by Google's Material Design Labs.</p>
+          
+        </article>
+        <article class="card pod-card">
+          <div class="card-head">
+            <h3><a class="stretched" href="https://github.com/bfeher/BFRadialWaveHUD">BFRadialWaveHUD</a></h3>
+            <span class="card-ext" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></span>
+          </div>
+          <p class="meta">Objective-C · <span class="meta-hi">pod 2.0.0</span></p>
+          <p class="card-text">A progress HUD using BFRadialWaveView.</p>
+          <a class="card-link" href="http://i.imgur.com/0A3E1aQ.gifv">Animated demo</a>
+        </article>
+        <article class="card pod-card">
+          <div class="card-head">
+            <h3><a class="stretched" href="https://github.com/bfeher/BFRadialWaveView">BFRadialWaveView</a></h3>
+            <span class="card-ext" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></span>
+          </div>
+          <p class="meta">Objective-C · <span class="meta-hi">pod 1.5.0</span></p>
+          <p class="card-text">A mesmerizing view with lots of options.</p>
+          <a class="card-link" href="http://i.imgur.com/blnYaNw.gifv">Animated demo</a>
+        </article>
+        <article class="card pod-card">
+          <div class="card-head">
+            <h3><a class="stretched" href="https://github.com/bfeher/SceneKit-COLLADA-Demo">SceneKit-COLLADA-Demo</a></h3>
+            <span class="card-ext" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></span>
+          </div>
+          <p class="meta">Swift · <span class="meta-hi">demo app</span></p>
+          <p class="card-text">Just a small app I put together in Swift 4 to demonstrate loading and manipulating DAE files in SceneKit.</p>
+          
+        </article>
+        </div>
+        <p class="section-more"><a href="/projects">Read the full write-ups →</a></p>
+      </div>
+    </section>
+
+    <section class="band" id="links">
+      <div class="wrap narrow">
+        <p class="label">Links</p>
+        <ul class="link-list">
+          <li><a href="https://github.com/bfeher"><span>GitHub</span><span class="link-url">github.com/bfeher</span></a></li>
+          <li><a href="http://www.linkedin.com/pub/bence-feher/31/883/b80"><span>LinkedIn</span><span class="link-url">linkedin.com/pub/bence-feher</span></a></li>
+        </ul>
+      </div>
     </section>
   </main>
   <footer class="site-footer">
