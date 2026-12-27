@@ -1,109 +1,118 @@
-// Starfield hero, mobile menu, and section highlighting in the nav. No dependencies.
+// Tachometer hero, mobile menu, and section highlighting in the nav. No dependencies.
 (function () {
-  // ---------------------------------------------------------------- Starfield
-  // Three layers of stars drift at different speeds as the cursor moves, with an occasional meteor.
-  // A tap drops a BFPaper-style tap circle whose ring lights up the stars it passes.
-  // Runs only while the hero is on screen; with "reduce motion" it draws one still frame.
+  // ---------------------------------------------------------------- Tachometer
+  // An analog tach drawn on a canvas. Moving the pointer over the hero revs it, a click blips the
+  // throttle, and it blips on its own when left alone. The needle is sprung, shift lights come on
+  // as it climbs, and it bounces off the limiter. On wide screens it sits beside the name; on narrow
+  // ones it fades back behind the text (CSS). Runs only while the hero is on screen; with
+  // "reduce motion" it draws one still frame at idle.
   var canvas = document.querySelector('.hero-canvas');
   if (canvas && canvas.getContext) (function () {
-    var hero = canvas.parentElement, ctx = canvas.getContext('2d');
+    var hero = canvas.parentElement, inner = hero.querySelector('.hero-inner'), ctx = canvas.getContext('2d');
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var ACCENT = (getComputedStyle(document.documentElement).getPropertyValue('--accent') || '#939bff').trim();
-    var AC = [0, 2, 4].map(function (i) { return parseInt(ACCENT.replace('#', '').substr(i, 2), 16); });
-    function rgba(a) { return 'rgba(' + AC[0] + ',' + AC[1] + ',' + AC[2] + ',' + a + ')'; }
+    var css = getComputedStyle(document.documentElement);
+    var ACCENT = (css.getPropertyValue('--accent') || '#939bff').trim();
+    var STRONG = (css.getPropertyValue('--accent-strong') || '#5b5fe8').trim();
+    var TEXT = '#e6e9ef', LINE = 'rgba(167,175,191,0.55)', FAINT = 'rgba(167,175,191,0.22)', MUTED = '#7d879a';
+    var RED = 'rgba(242,97,122,', MONO = '"Source Code Pro", ui-monospace, monospace', TAU = Math.PI * 2;
 
-    var SPEED = 260, LIFE = 2.6;
-    var w = 0, h = 0, stars = [], ripples = [], meteors = [], taps = [];
-    var tx = 0, ty = 0, px = 0, py = 0, nextMeteor = 1.2, nextAuto = 1;
-    var visible = true, running = false, t0 = performance.now();
+    var w = 0, h = 0, t = 0, thr = 0, target = 0, idle = 0, nextAuto = 1.2, blip = 0, auto = 0, autoAmt = 0;
+    var rpm = 900, needle = 900, vel = 0, prev = null, visible = true, running = false, last = 0;
 
-    // Match the canvas to the hero's real size whenever it changes (window resize, a phone's
-    // address bar, a side pane opening), so the drawing is never stretched. Stars keep
-    // fractional positions, so a resize spreads them out instead of reshuffling them.
     function resize() {
       var dpr = Math.min(window.devicePixelRatio || 1, 2);
       var nw = hero.clientWidth, nh = hero.clientHeight;
       if (!nw || !nh) return;
       w = nw; h = nh;
       canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var n = Math.round(Math.min(500, w * h / 3800));          // same density as the demo, at any size
-      while (stars.length < n) {
-        var z = Math.random() < 0.6 ? 0.3 : (Math.random() < 0.7 ? 0.65 : 1);
-        stars.push({ fx: Math.random(), fy: Math.random(), z: z,
-          r: (0.5 + Math.random() * 0.6) * (0.6 + z * 0.7), a: 0.3 + Math.random() * 0.6,
-          tw: Math.random() * 6.3, tws: 0.6 + Math.random() * 1.4 });
-      }
-      stars.length = n;
-      draw((performance.now() - t0) / 1000);
+      draw(0);
     }
 
-    function draw(t) {
+    // Beside the text when there is room, otherwise centred behind it
+    function place() {
+      var hr = hero.getBoundingClientRect(), ir = inner.getBoundingClientRect();
+      var cy = ir.top - hr.top + ir.height / 2;
+      if (w >= 900) {
+        var R = Math.min(ir.width * 0.21, h * 0.34, 260);
+        return { x: ir.left - hr.left + ir.width - R * 1.08, y: cy, R: R };
+      }
+      return { x: w / 2, y: cy, R: Math.min(w * 0.46, h * 0.4) };
+    }
+
+    function step(dt) {
+      t += dt; idle += dt;
+      if (blip > 0) { blip -= dt; target = 1; }
+      if (idle > 3 && t > nextAuto) { nextAuto = t + 3 + Math.random() * 2.5; auto = 0.3 + Math.random() * 0.4; autoAmt = 0.55 + Math.random() * 0.45; }
+      if (auto > 0) { auto -= dt; target = Math.max(target, autoAmt); }
+      target *= Math.exp(-dt * 1.6);
+      thr += (target - thr) * Math.min(1, dt * (target > thr ? 6 : 2.2));
+      var goal = 850 + thr * 7900;
+      rpm += (goal - rpm) * Math.min(1, dt * (goal > rpm ? 5 : 2.2));
+      if (rpm > 8000) rpm = 7650 - Math.random() * 200;               // the limiter cuts fuel
+      vel += ((rpm - needle) * 220 - vel * 24) * dt; needle += vel * dt;
+    }
+
+    function draw(dt) {
+      if (dt) step(dt);
       ctx.clearRect(0, 0, w, h);
-      px += (tx - px) * 0.06; py += (ty - py) * 0.06;
-      while (taps.length) { var tp = taps.shift(); ripples.push({ x: tp.x, y: tp.y, t: t }); nextAuto = t + 6; }
-      if (!reduce && t > nextAuto) { nextAuto = t + 5; ripples.push({ x: w * (0.2 + Math.random() * 0.6), y: h * (0.25 + Math.random() * 0.5), t: t }); }
-      ripples = ripples.filter(function (r) { return t - r.t < LIFE; });
+      var v = place(), R = v.R, x = v.x, y = v.y;
+      function A(k) { return Math.PI * 0.75 + Math.max(-0.2, Math.min(9.3, k)) / 9 * Math.PI * 1.5; }
 
-      ctx.fillStyle = '#fff';
-      for (var i = 0; i < stars.length; i++) {
-        var s = stars[i], x = s.fx * w - px * 22 * s.z, y = s.fy * h - py * 14 * s.z;
-        var tw = reduce ? 1 : 0.75 + 0.25 * Math.sin(s.tw + t * s.tws), b = 0;
-        for (var j = 0; j < ripples.length; j++) {
-          var rp = ripples[j], age = t - rp.t, d = Math.abs(Math.hypot(x - rp.x, y - rp.y) - age * SPEED);
-          if (d < 30) b = Math.max(b, (1 - d / 30) * (1 - age / LIFE));
-        }
-        ctx.globalAlpha = Math.min(1, s.a * tw + b);
-        ctx.beginPath(); ctx.arc(x, y, s.r + b * 1.4, 0, 6.283); ctx.fill();
+      ctx.lineWidth = 1.2; ctx.strokeStyle = FAINT; ctx.beginPath(); ctx.arc(x, y, R, 0, TAU); ctx.stroke();
+      ctx.strokeStyle = RED + '0.75)'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(x, y, R * 0.93, A(7.5), A(9)); ctx.stroke();
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      for (var k = 0; k <= 36; k++) {
+        var val = k / 4, a = A(val), major = k % 4 === 0, len = major ? 0.13 : k % 2 === 0 ? 0.08 : 0.045;
+        ctx.strokeStyle = val >= 7.5 ? RED + '0.8)' : major ? TEXT : LINE; ctx.lineWidth = major ? 2 : 1.2;
+        ctx.beginPath(); ctx.moveTo(x + Math.cos(a) * R * (0.89 - len), y + Math.sin(a) * R * (0.89 - len)); ctx.lineTo(x + Math.cos(a) * R * 0.89, y + Math.sin(a) * R * 0.89); ctx.stroke();
+        if (major) { ctx.fillStyle = val >= 7.5 ? RED + '0.9)' : TEXT; ctx.font = '500 ' + Math.round(R * 0.09) + 'px ' + MONO; ctx.fillText(String(val), x + Math.cos(a) * R * 0.64, y + Math.sin(a) * R * 0.64); }
       }
-      ctx.globalAlpha = 1;
+      ctx.textBaseline = 'alphabetic';
+      ctx.fillStyle = MUTED; ctx.font = Math.max(11, Math.round(R * 0.045)) + 'px ' + MONO; ctx.fillText('×1000 r/min', x, y + R * 0.3);
+      ctx.fillStyle = TEXT; ctx.font = '500 ' + Math.round(R * 0.1) + 'px ' + MONO; ctx.fillText(String(Math.round(Math.max(0, rpm) / 10) * 10), x, y + R * 0.5);
+      ctx.textAlign = 'start';
 
-      for (var k = 0; k < ripples.length; k++) {
-        var r = ripples[k], a2 = t - r.t, rad = a2 * SPEED, f = 1 - a2 / LIFE;
-        ctx.beginPath(); ctx.arc(r.x, r.y, Math.min(rad, 46), 0, 6.283); ctx.fillStyle = rgba(0.16 * f * f); ctx.fill();
-        ctx.beginPath(); ctx.arc(r.x, r.y, rad, 0, 6.283); ctx.strokeStyle = rgba(0.55 * f); ctx.lineWidth = 1.5; ctx.stroke();
-      }
+      // shift lights
+      var flash = rpm > 7500 && Math.floor(t * 12) % 2 === 0;
+      [5500, 6000, 6500, 7000, 7500].forEach(function (th, i) {
+        ctx.fillStyle = flash ? '#ffffff' : rpm >= th ? (i < 4 ? ACCENT : RED + '0.95)') : 'rgba(167,175,191,0.12)';
+        ctx.beginPath(); ctx.arc(x + (i - 2) * R * 0.12, y - R * 0.36, R * 0.03, 0, TAU); ctx.fill();
+      });
 
-      if (!reduce && t > nextMeteor) {
-        nextMeteor = t + 2.2 + Math.random() * 3;
-        meteors.push({ x: w * (0.35 + Math.random() * 0.7), y: -10 + Math.random() * h * 0.25, ang: Math.PI * (0.14 + Math.random() * 0.12), t: t, z: Math.random() < 0.5 ? 0.65 : 1 });
-      }
-      meteors = meteors.filter(function (m) { return t - m.t < 1.1; });
-      for (var m = 0; m < meteors.length; m++) {
-        var me = meteors[m], age2 = t - me.t, dist = age2 * 640, len = 150 * me.z, fade = 1 - age2 / 1.1;
-        var hx = me.x - Math.cos(me.ang) * dist - px * 22 * me.z, hy = me.y + Math.sin(me.ang) * dist - py * 14 * me.z;
-        var ex = hx + Math.cos(me.ang) * len, ey = hy - Math.sin(me.ang) * len;
-        var g = ctx.createLinearGradient(hx, hy, ex, ey);
-        g.addColorStop(0, 'rgba(255,255,255,' + 0.9 * fade + ')'); g.addColorStop(0.3, rgba(0.45 * fade)); g.addColorStop(1, rgba(0));
-        ctx.strokeStyle = g; ctx.lineWidth = 1.5; ctx.lineCap = 'round';
-        ctx.beginPath(); ctx.moveTo(hx, hy); ctx.lineTo(ex, ey); ctx.stroke();
-      }
+      // needle
+      var na = A(needle / 1000);
+      ctx.strokeStyle = STRONG; ctx.lineWidth = 3; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(x - Math.cos(na) * R * 0.12, y - Math.sin(na) * R * 0.12); ctx.lineTo(x + Math.cos(na) * R * 0.84, y + Math.sin(na) * R * 0.84); ctx.stroke();
+      ctx.lineCap = 'butt'; ctx.fillStyle = '#0b1120'; ctx.strokeStyle = LINE; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.arc(x, y, R * 0.06, 0, TAU); ctx.fill(); ctx.stroke();
     }
 
     function loop(now) {
       if (!visible) { running = false; return; }
-      draw((now - t0) / 1000);
+      draw(Math.min(0.033, (now - last) / 1000)); last = now;
       requestAnimationFrame(loop);
     }
-    function start() { if (!running && !reduce) { running = true; requestAnimationFrame(loop); } }
+    function start() { if (!running && !reduce) { running = true; last = performance.now(); requestAnimationFrame(loop); } }
 
     hero.addEventListener('pointermove', function (e) {
-      var r = hero.getBoundingClientRect();
-      tx = ((e.clientX - r.left) / r.width - 0.5) * 2; ty = ((e.clientY - r.top) / r.height - 0.5) * 2;
+      var m = { x: e.clientX, y: e.clientY };
+      if (prev) target = Math.min(1, target + Math.hypot(m.x - prev.x, m.y - prev.y) * 0.004);
+      prev = m; idle = 0;
     });
-    hero.addEventListener('pointerleave', function () { tx = ty = 0; });
+    hero.addEventListener('pointerleave', function () { prev = null; });
     hero.addEventListener('pointerdown', function (e) {
       if (e.target.closest('a, button')) return;   // links and buttons keep their normal job
-      var r = hero.getBoundingClientRect();
-      taps.push({ x: e.clientX - r.left, y: e.clientY - r.top });
-      if (reduce) draw((performance.now() - t0) / 1000);
+      blip = 0.35; idle = 0;
     });
     if ('ResizeObserver' in window) new ResizeObserver(resize).observe(hero);
     else window.addEventListener('resize', resize);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { draw(0); });
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) start(); }).observe(hero);
     }
     resize(); start();
   })();
+
 
   // Mobile menu
   var toggle = document.querySelector('.nav-toggle');
