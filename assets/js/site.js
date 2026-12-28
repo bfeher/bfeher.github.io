@@ -37,7 +37,11 @@
       draw((performance.now() - t0) / 1000);
     }
 
+    // One clock that never runs backwards: frame timestamps can trail performance.now(),
+    // and a ripple must never be drawn before it started.
+    var lastT = 0;
     function draw(t) {
+      t = Math.max(t, lastT); lastT = t;
       ctx.clearRect(0, 0, w, h);
       px += (tx - px) * 0.06; py += (ty - py) * 0.06;
       while (taps.length) { var tp = taps.shift(); ripples.push({ x: tp.x, y: tp.y, t: t }); nextAuto = t + 6; }
