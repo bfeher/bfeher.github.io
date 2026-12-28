@@ -10,6 +10,11 @@
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var ACCENT = (getComputedStyle(document.documentElement).getPropertyValue('--accent') || '#939bff').trim();
     var AC = [0, 2, 4].map(function (i) { return parseInt(ACCENT.replace('#', '').substr(i, 2), 16); });
+    // recolour ripples and meteors when the visitor picks another theme
+    document.addEventListener('themechange', function () {
+      var hx = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
+      if (/^#[0-9a-f]{6}$/i.test(hx)) AC = [0, 2, 4].map(function (i) { return parseInt(hx.substr(i + 1, 2), 16); });
+    });
     function rgba(a) { return 'rgba(' + AC[0] + ',' + AC[1] + ',' + AC[2] + ',' + a + ')'; }
 
     var SPEED = 260, LIFE = 2.6;
@@ -107,6 +112,39 @@
       new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) start(); }).observe(hero);
     }
     resize(); start();
+  })();
+
+  // ---------------------------------------------------------------- Theme picker
+  // The choice is stored in this browser (localStorage) and applied before first paint by a
+  // small script in <head>, so it carries across pages and visits.
+  var picker = document.querySelector('.theme-picker');
+  if (picker) (function () {
+    var toggleBtn = picker.querySelector('.theme-toggle'), menu = picker.querySelector('.theme-menu');
+    var items = Array.prototype.slice.call(menu.querySelectorAll('[data-theme-id]'));
+    var current = document.documentElement.getAttribute('data-theme') || items[0].dataset.themeId;
+    function mark(id) { items.forEach(function (b) { b.setAttribute('aria-checked', String(b.dataset.themeId === id)); }); }
+    function open(o) {
+      menu.hidden = !o; toggleBtn.setAttribute('aria-expanded', String(o));
+      if (o) (items.filter(function (b) { return b.getAttribute('aria-checked') === 'true'; })[0] || items[0]).focus();
+    }
+    mark(current);
+    toggleBtn.addEventListener('click', function () { open(menu.hidden); });
+    items.forEach(function (b, i) {
+      b.addEventListener('click', function () {
+        current = b.dataset.themeId;
+        document.documentElement.setAttribute('data-theme', current);
+        try { localStorage.setItem('theme', current); } catch (e) {}
+        mark(current); open(false); toggleBtn.focus();
+        document.dispatchEvent(new CustomEvent('themechange'));
+      });
+      b.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+          e.preventDefault(); items[(i + (e.key === 'ArrowDown' ? 1 : items.length - 1)) % items.length].focus();
+        }
+      });
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) { open(false); toggleBtn.focus(); } });
+    document.addEventListener('click', function (e) { if (!menu.hidden && !picker.contains(e.target)) open(false); });
   })();
 
   // Mobile menu

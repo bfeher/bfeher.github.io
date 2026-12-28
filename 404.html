@@ -16,20 +16,37 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/themes.css">
+  <script>try{var t=localStorage.getItem('theme');if(t&&['cyan','green','orange','tokyo','indigo','purple','yellow','red'].indexOf(t)>-1)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
   <script src="/assets/js/year.js" defer></script>
   <script src="/assets/js/site.js" defer></script>
 </head>
 <body>
   <header class="site-header">
     <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">&gt;_</span>Bence Fehér</a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-    <nav class="site-nav" id="site-nav" aria-label="Main">
+    <div class="header-end">
+      <nav class="site-nav" id="site-nav" aria-label="Main">
           <a href="/#hero" data-section="hero">Home</a>
           <a href="/#about" data-section="about">About</a>
           <a href="/#apps" data-section="apps">Projects</a>
           <a href="/#open-source" data-section="open-source">Open source</a>
           <a href="/#links" data-section="links">Links</a>
-    </nav>
+      </nav>
+      <div class="theme-picker">
+        <button class="theme-toggle" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="theme-menu" aria-label="Colour theme" title="Colour theme"><span class="theme-dot" aria-hidden="true"></span></button>
+        <ul class="theme-menu" id="theme-menu" role="menu" aria-label="Colour theme" hidden>
+          <li><button type="button" role="menuitemradio" aria-checked="true" data-theme-id="cyan"><span class="theme-dot" style="--dot: #00e1f0; --dot-glow: rgb(61 245 255 / 0.65)" aria-hidden="true"></span>Cyber Cyan</button></li>
+          <li><button type="button" role="menuitemradio" aria-checked="false" data-theme-id="green"><span class="theme-dot" style="--dot: #39ff14; --dot-glow: rgb(107 255 74 / 0.65)" aria-hidden="true"></span>Acid Green</button></li>
+          <li><button type="button" role="menuitemradio" aria-checked="false" data-theme-id="orange"><span class="theme-dot" style="--dot: #ff7a00; --dot-glow: rgb(255 154 61 / 0.65)" aria-hidden="true"></span>Blazing Orange</button></li>
+          <li><button type="button" role="menuitemradio" aria-checked="false" data-theme-id="tokyo"><span class="theme-dot" style="--dot: #ff1fd2; --dot-glow: rgb(255 79 224 / 0.65)" aria-hidden="true"></span>Neon Tokyo</button></li>
+          <li><button type="button" role="menuitemradio" aria-checked="false" data-theme-id="indigo"><span class="theme-dot" style="--dot: #6a5cff; --dot-glow: rgb(143 139 255 / 0.65)" aria-hidden="true"></span>Hyperspace</button></li>
+          <li><button type="button" role="menuitemradio" aria-checked="false" data-theme-id="purple"><span class="theme-dot" style="--dot: #8f3dff; --dot-glow: rgb(192 140 255 / 0.65)" aria-hidden="true"></span>Plasma</button></li>
+          <li><button type="button" role="menuitemradio" aria-checked="false" data-theme-id="yellow"><span class="theme-dot" style="--dot: #ffe100; --dot-glow: rgb(255 233 61 / 0.65)" aria-hidden="true"></span>Solar Flare</button></li>
+          <li><button type="button" role="menuitemradio" aria-checked="false" data-theme-id="red"><span class="theme-dot" style="--dot: #ff1a33; --dot-glow: rgb(255 77 94 / 0.65)" aria-hidden="true"></span>Redline</button></li>
+        </ul>
+      </div>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    </div>
   </header>
   <main class="wrap page">
     <section class="intro">
