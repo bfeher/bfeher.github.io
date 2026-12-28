@@ -327,3 +327,21 @@ a.project-media:hover span { color: var(--accent); }
 .card:hover { box-shadow: 0 0 calc(var(--glow, 0) * 32px) -8px var(--accent-glow); }
 .tags li { box-shadow: 0 0 calc(var(--glow, 0) * 12px) -3px color-mix(in srgb, var(--tag) 70%, transparent); }
 @media (max-width: 760px) { .site-nav { box-shadow: 0 16px 40px rgb(0 0 0 / 0.5); } }
+
+/* Experience timeline ------------------------------------------------ */
+.xp { list-style: none; margin: 0 auto; padding: 0; max-width: 960px; }
+.xp-item { display: grid; grid-template-columns: 200px 1fr; gap: 32px; padding: 32px 0; border-top: 1px solid var(--line); }
+.xp-item:first-child { border-top: 0; padding-top: 0; }
+.xp-when { display: grid; align-content: start; gap: 4px; font-size: 13px; }
+.xp-years { color: var(--accent); font-variant-numeric: tabular-nums; }
+.xp-place { color: var(--muted); }
+.xp-body h3 { font-size: 20px; font-weight: 500; margin: 0 0 12px; }
+.xp-role + .xp-role { margin-top: 24px; }
+.xp-role h4 { font-size: 15px; font-weight: 500; color: var(--meta-hi); margin: 0 0 4px; }
+.xp-role-years { color: var(--muted); font-weight: 400; font-size: 13px; margin-left: 8px; }
+.xp-summary { color: var(--text); margin: 0 0 8px; }
+.xp-points { margin: 0; padding-left: 20px; color: var(--text-2); font-size: 14px; }
+.xp-points li + li { margin-top: 4px; }
+@media (max-width: 760px) {
+  .xp-item { grid-template-columns: 1fr; gap: 12px; }
+}
